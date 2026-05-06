@@ -1,17 +1,34 @@
 package org.example;
+import javafx.application.Application;
+import javafx.scene.Scene;
+import javafx.scene.control.Button;
+import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.VBox;
+import javafx.stage.Stage;
+public class BotonesEjesCardinales extends Application {
+    @Override
+    public void start(Stage primaryStage) {
+        BorderPane layout = new BorderPane();
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-public class Main {
+        Button norte = new Button("Norte");
+        Button sur = new Button("Sur");
+        Button este = new Button("Este");
+        Button oeste = new Button("Oeste");
+        Button centro = new Button("Centro");
+
+        layout.setTop(norte);
+        layout.setBottom(sur);
+        layout.setRight(este);
+        layout.setLeft(oeste);
+        layout.setCenter(centro);
+
+        Scene scene = new Scene(layout, 400, 300);
+        primaryStage.setTitle("Ejes cardinales");
+        primaryStage.setScene(scene);
+        primaryStage.show();
+    }
     public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.printf("Hello and welcome!");
-
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println("i = " + i);
-        }
+        launch(args);
     }
 }
